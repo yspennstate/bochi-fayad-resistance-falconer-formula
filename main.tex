@@ -1,0 +1,541 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A distribution estimate for the Bochi--Fayad problem and discontinuities of Falconer's formula},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\dimL}{\underline{D}}
+\newcommand{\dimU}{\overline{D}}
+
+\title[Sparse factors and Falconer's formula]{A distribution estimate for the Bochi--Fayad problem and discontinuities of Falconer's formula}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\date{17 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Fix $\lambda>1$, $C\in\SL(2,\R)$, $H=\diag(\lambda,\lambda^{-1})$ and $B=R_\theta C$. Let $M(\theta)$ be the supremum of $(\lambda^h/|W_{11}|)^{1/m}$ over the words $W$ with $h$ factors $H$ and $m\ge1$ factors $B$. We show that $|\{\theta:M(\theta)>t\}|$ is of order $1/t$ for $t\ge1$, uniformly in $\lambda\ge\lambda_0>1$. As a consequence, for almost every pair in $\SL(2,\R)^2$ with hyperbolic first matrix, products with a small proportion of the second matrix grow exponentially. This proves the conjecture of Bochi and Fayad, in the form stated by Bochi and Morris, that pairs resisting impurities have full measure. Since the constants are uniform in $\lambda\ge\lambda_0$, the estimate also answers a question of Morris: for every $p\in(0,1)$ and $q>1$, Falconer's formula for the generalised R\'enyi dimension of a planar self-affine measure is discontinuous on a set of positive Lebesgue measure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Fix $\lambda>1$ and $C\in\SL(2,\R)$. Take $H=\diag(\lambda,\lambda^{-1})$ and $B=R_\theta C$, where $R_\theta$ is the counterclockwise rotation through $\theta$. Give the angles modulo $\pi$ the normalized Lebesgue measure $\mu$. For a finite word $w$ with product $W$, write $h,m$ for its numbers of factors $H,B$ and $A_w=W_{11}$. Define
+\begin{equation}\label{eq:M}
+M(\theta)=\sup_{w:\,m>0}\Bigl(\frac{\lambda^h}{|A_w|}\Bigr)^{1/m},
+\end{equation}
+allowing the value $\infty$. With the spectral radius $\rho(W)$ in place of $|A_w|$ the supremum is unchanged (Section~\ref{sec:opt}). All logarithms are base two.
+
+\begin{theorem}\label{thm:tail}
+There are positive constants $c_1,c_2$ such that for every $t\ge1$,
+\begin{equation}\label{eq:tail}
+\frac{c_1}{t}\le\mu\bigl(\{\theta:M(\theta)>t\}\bigr)\le\frac{c_2}{t}.
+\end{equation}
+The constants can be chosen uniformly for $\lambda\ge\lambda_0>1$ with $C$ in any fixed compact subset of $\SL(2,\R)$. In particular $M$ belongs to weak $L^1$ and has infinite mean.
+\end{theorem}
+
+\begin{corollary}\label{cor:resonant}
+Fix $0<\delta<1$. Let $E_\varepsilon$ consist of the angles at which some word with $h\ge1$ and $m\le\varepsilon h$ satisfies $\|W\|<\lambda^{\delta h}$, for the Euclidean operator norm. As $\varepsilon$ decreases to zero,
+\begin{equation}\label{eq:resonant}
+\mu(E_\varepsilon)\asymp\lambda^{-(1-\delta)/\varepsilon}.
+\end{equation}
+This holds also for the sum of absolute values of the entries and for the spectral radius, and both comparison constants are independent of $\varepsilon$.
+\end{corollary}
+
+\subsection*{Prior work}
+Bochi and Fayad~\cite[\S5.3]{BF06} asked for a hyperbolic $A_1$ and an elliptic $A_2$ in $\SL(2,\R)$ such that every product of length $n$ with a proportion less than $p$ of factors $A_2$ has norm at least $\kappa^n$ for some $\kappa>1$~\cite[Problem~5.6]{BF06}, and whether the pairs with the related property of~\cite[Problem~5.5]{BF06} have positive, or even full, measure. Bochi and Morris~\cite[Definition~7.1]{BM15} call such pairs \emph{resistant to impurities}; they state the full-measure assertion as~\cite[Conjecture~7.2]{BM15}, show that it is equivalent to the discontinuity of the lower spectral radius at almost every point of an open set of pairs~\cite[Proposition~7.1]{BM15}, and pose the weaker~\cite[Conjecture~7.3]{BM15} that the discontinuity set has positive measure. Partial results are due to Avila and Roblin~\cite{AR09}, who proved uniform exponential growth with a density bound that decreases with word length, and to Fayad and Krikorian~\cite{FK08}. For $C=I$ Corollary~\ref{cor:resonant} treats the invertible case of the model problem of Allen, Seeger and Unger~\cite{ASU11}, whose model sets the smaller diagonal entry of $H$ to zero. The estimate~\eqref{eq:tail} is uniform in the length of the words.
+
+Morris~\cite{Mor17} showed that Falconer's formula for the generalised R\'enyi dimension of a self-affine measure~\cite{Fal99} is discontinuous at certain pairs of matrices, and, conditionally on the conjecture of Bochi and Fayad, on a set of positive measure for $q$ above a threshold~\cite[Theorem~1.3]{Mor17}. He conjectured that the discontinuity set has positive measure for every $p\in(0,1)$ and every $q>1$~\cite[p.~230]{Mor17}.
+
+\subsection*{Contribution}
+Theorem~\ref{thm:tail} gives resistance for almost every pair (Theorem~\ref{thm:resist}), which is~\cite[Conjecture~7.2]{BM15}, with the second matrix allowed to be any matrix of $\SL(2,\R)$ outside a null set. Sections~\ref{sec:morris}--\ref{sec:fixed} prove Morris's conjecture (Theorem~\ref{thm:morris}) and the corresponding statement for the dimensions of the measures (Theorem~\ref{thm:actual}). The point there is that the same $c_2$ works for arbitrarily large $\lambda$.
+
+\subsection*{How the proof works}
+Near the angle where $B_{11}=0$, many zeros of a long product can come together. A tridiagonal determinant counts how many. It also measures a saving whenever a gap between two $B$ factors is too short for that scale. We combine this saving with a simultaneous count over words and a change of coordinates at the same angular scale. The lower bound in~\eqref{eq:tail} is already visible for one $B$; the difficulty is to control every longer word, allowing arbitrarily many factors and gaps.
+
+\section{Optimality and the growth rate at zero density}\label{sec:opt}
+
+Writing $K=\log M$ and $b=\log\lambda$, for $m>0$ we have
+\begin{equation}\label{eq:entry}
+\log|A_w|\ge bh-Km.
+\end{equation}
+For finite $K$, apply this to the powers $w^j$ and use the spectral radius formula. This gives the same inequality for $\log\rho(W)$. In the opposite direction,
+\begin{equation}\label{eq:trace}
+\lambda^{-r}\tr(H^rW)=A_w+\lambda^{-2r}W_{22}.
+\end{equation}
+Hence $\lambda^{-r}\rho(H^rW)\to|A_w|$. Indeed a divergent absolute trace is asymptotic to the spectral radius, and when $A_w=0$ the products eventually have spectral radius one. As the extra powers of $H$ do not change $m$, the supremum using the spectral radius is at least $M$, even if $M=\infty$.
+
+\textbf{The derivative.} Let $F(p)$ be the infimum of $\log\rho(W)/(h+m)$ over all nonempty words with $m/(h+m)\le p$. The same infimum results from using the operator norm, by taking powers. Then $F(0)=b$ and
+\begin{equation}\label{eq:derivative}
+\lim_{p\to0^+}\frac{b-F(p)}{p}=\max(0,b+K).
+\end{equation}
+Indeed $F(p)\le b$ by the pure $H$ words, and~\eqref{eq:entry} for the spectral radius gives the upper bound for the quotient. For the lower bound fix $w$ with $m>0$ and $A_w\ne0$, and take $n=\lceil m/p\rceil$ and $r=n-h-m$, nonnegative for small $p$. The word $H^rw$ is admissible, and by~\eqref{eq:trace}
+\begin{equation}\label{eq:deriv2}
+bn-\log\rho(H^rW)=b(h+m)-\log|A_w|+o(1).
+\end{equation}
+Divide by $np\to m$ and take the supremum over $w$. A zero entry $A_w=0$ gives $F(p)=0$ for all $p>0$, and then $K=\infty$. By Theorem~\ref{thm:tail} the limit in~\eqref{eq:derivative} also holds in every finite $L^q$, $q\ge1$, by domination.
+
+\textbf{Sharp threshold for scaling.} The infimum of $\|W\|^{1/(h+m)}$ over nonempty words on $H$ and $tB$, $t>0$, is equal to $\lambda$ exactly for $t\ge\lambda M$. This follows from the spectral version of the supremum and the equality of norm and spectral infima. Thus Theorem~\ref{thm:tail} controls the smallest such scale; compare~\cite[\S7]{BM15}.
+
+\textbf{General pairs.} The following theorem is~\cite[Conjecture~7.2]{BM15}, which Bochi and Morris attribute to~\cite[\S5.3]{BF06}.
+
+\begin{theorem}\label{thm:resist}
+For Lebesgue-almost every pair $(H',R')\in\SL(2,\R)^2$ with $H'$ hyperbolic there are $\varepsilon>0$ and $\delta>0$ such that every product of $n$ factors from $\{H',R'\}$ containing at most $\varepsilon n$ factors $R'$ has spectral radius, and hence norm, at least $e^{\delta n}$. In particular, writing $\mathcal H$ and $\mathcal E$ for the hyperbolic and the elliptic matrices of $\SL(2,\R)$, the pairs in $\mathcal H\times\mathcal E$ that resist impurities have full measure, and by~\cite[Proposition~7.1]{BM15} the lower spectral radius is discontinuous at almost every point of the open set $\mathcal U$ of~\cite{BM15}.
+\end{theorem}
+
+\begin{proof}
+Write $H'=\sigma SHS^{-1}$ with $\sigma\in\{\pm1\}$, $\lambda>1$, $H=\diag(\lambda,\lambda^{-1})$ and $S$ a matrix whose columns are eigenvectors. On each of finitely many open sets of hyperbolic matrices the eigenvectors can be chosen smoothly (for instance as columns $(1,x)^T$ and $(y,1)^T$, or the same after a fixed rotation); then $S^{-1}R'S\in\SL(2,\R)$. Every matrix of $\SL(2,\R)$ is uniquely $R_\theta C$ with $C$ upper triangular with positive diagonal and determinant one, and this decomposition is a diffeomorphism. Hence $(H',R')\mapsto(\lambda,S,\theta,C)$ with $S^{-1}R'S=R_\theta C$ is a diffeomorphism of each such set onto an open subset of $\R^5\times(\R/2\pi\mathbb Z)$, covered by two charts of $\R^6$, in which the six coordinates $\lambda$, the two eigenline coordinates, $\theta$ and the two coordinates of $C$ have Lebesgue measure equivalent to the one on $\SL(2,\R)^2$.
+
+For fixed $(\lambda,C)$ let $M(\theta;\lambda,C)$ be as in~\eqref{eq:M}. Each function $(\lambda,\theta,C)\mapsto(\lambda^h/|A_w|)^{1/m}$ is continuous with values in $(0,\infty]$, so $M$ is lower semicontinuous and $\{M=\infty\}$ is Borel. Replacing $B$ by $-B$ does not change $M$, so $M$ depends on $\theta$ modulo $\pi$, and by Theorem~\ref{thm:tail} for fixed $(\lambda,C)$ we have $\mu\{M=\infty\}\le c_2/t$ for every $t\ge1$, hence $\mu\{M=\infty\}=0$. By Fubini the set $\{M=\infty\}$ is null in the six coordinates, hence its preimage is null in $\SL(2,\R)^2$.
+
+Take a pair with $K=\log M<\infty$. A product of $n$ factors from $\{H',R'\}$ with $h$ factors $H'$ and $m$ factors $R'$ is $\pm SWS^{-1}$ for the word $W$ in $H$ and $B=R_\theta C$ with the same letters, so it has spectral radius $\rho(W)$. If $m=0$ this is $\lambda^n$. If $m>0$, \eqref{eq:entry} for the spectral radius gives
+\[
+\log\rho(W)\ge bh-Km=bn-(b+K)m\ge bn-\max(0,b+K)\,m.
+\]
+Choose $\varepsilon>0$ with $\varepsilon\max(0,b+K)\le b/2$. Then $m\le\varepsilon n$ gives $\log\rho(W)\ge bn/2$, and the theorem holds with $\delta=(\ln\lambda)/2$. The last two assertions follow from the definitions in~\cite[\S7]{BM15}: the elliptic matrices $R'$ form an open set, and the pairs above are resistant.
+\end{proof}
+
+\section{Zeros and the normalized entry}\label{sec:zeros}
+
+Choose the origin of the angle $u$ where $B_{11}=0$. Select the sign of $B$ so that
+\begin{equation}\label{eq:B}
+B=R_u\begin{pmatrix}0&-1/r\\ r&s\end{pmatrix},\quad r>0,\quad p=B_{11}=-r\sin u,\quad d=B_{22}=s\cos u-\frac{\sin u}{r}.
+\end{equation}
+All quantities in~\eqref{eq:tail} are independent of this sign. Use $-\pi/2<u\le\pi/2$. In particular $M\ge1/(r|\sin u|)$, which proves the lower bound in~\eqref{eq:tail}.
+
+\textbf{Zero counts.} Lift the projective direction of $We_1$ continuously to $\phi_w(u)$ in units of $\pi$, by composing the increasing lifts for each factor. For $H$ take the lift fixing zero. For $B$ use $u/\pi$ plus a fixed lift. Each lift commutes with translation by one. Thus, if $m>0$, $\phi_w$ has positive derivative and increases by $m$ over a half-turn. There are exactly $m$ simple roots of $A_w$ modulo $\pi$, at the half-integer levels. Denote them by $Z_w$ and their count in a closed arc $I$ of length less than $\pi$ by $N_w(I)$. Pure $H$ words have no roots.
+
+For concatenated words $v,w$ the difference $\phi_{vw}-\phi_v-\phi_w$ lies between $-1$ and $1$. Indeed one can bound the incoming direction $\phi_w$ by successive integers in the lift of $v$. Taking endpoint differences costs at most two. Each half-integer count differs from the corresponding change in the lift by at most one. Therefore
+\begin{equation}\label{eq:cut}
+N_{vw}(I)\le N_v(I)+N_w(I)+5.
+\end{equation}
+
+\textbf{Loss.} Put $J_w=bh-\log|A_w|$. Then
+\begin{equation}\label{eq:cost}
+J_w\le m\log\|C\|+\sum_{z\in Z_w}-\log|\sin(u-z)|.
+\end{equation}
+To see this for $m>0$, put $\zeta=e^{iu}$, $U_0=(1,-i)^T$ and $V_0=(1,i)^T$. The coefficient of $\zeta$ in $R_u$ is $U_0V_0^T/2$. With exterior gaps of total length $h_0$ and interior gaps $g_i$, the coefficient of $\zeta^m$ in $A_w$ is
+\begin{equation}\label{eq:leading}
+2^{-m}\lambda^{h_0}\bigl(V_0^TB(0)e_1\bigr)\prod_{i=1}^{m-1}\bigl(V_0^TB(0)H^{g_i}U_0\bigr).
+\end{equation}
+For $D\in\SL(2,\R)$ one has $|V_0^TDU_0|^2=\|D\|_F^2+2\ge\|D\|^2$. Since $\|B(0)^{-1}\|=\|C\|$, each interior factor has modulus at least $\lambda^{g_i}/\|C\|$, and $|V_0^TB(0)e_1|\ge1/\|C\|$. The total modulus is at least $2^{-m}\lambda^h\|C\|^{-m}$. Factor $\zeta^mA_w$ as a polynomial in $\zeta^2$ using its $m$ known roots. Each difference on the unit circle has modulus $2|\sin(u-z)|$, proving~\eqref{eq:cost}. For $m=0$ it holds directly.
+
+\section{Two estimates on the number of nearby roots}\label{sec:two}
+
+Strip off both exterior runs of $H$, which leave $J_w$ unchanged. Number the $m-1$ interior gaps $g_i\ge0$ from the right and set $q_i=\lambda^{-2g_i}$, $q_0=0$. Let $P_j$ be the entry of the suffix starting at the $j$-th $B$ from the right, divided by $\lambda$ to the number of $H$ factors in that suffix. Multiplication gives
+\begin{equation}\label{eq:rec}
+P_0=1,\quad P_1=p,\quad P_{i+1}=(p+dq_i)P_i-q_iP_{i-1}.
+\end{equation}
+Indeed after applying $B$, the second coordinate times $B_{12}$ equals $d$ times the first output minus the first input, by determinant one. This avoids division by $B_{12}$.
+
+Thus $P_m=\det T(u)$, where $T$ is symmetric tridiagonal with diagonal entries $p+dq_{i-1}$ and off-diagonal entry $\sqrt{q_i}$ between positions $i$ and $i+1$. For example the determinant for three factors $B$ is
+\begin{equation}\label{eq:P3}
+P_3=\det\begin{pmatrix}p&\sqrt{q_1}&0\\ \sqrt{q_1}&p+dq_1&\sqrt{q_2}\\ 0&\sqrt{q_2}&p+dq_2\end{pmatrix}.
+\end{equation}
+On a fixed neighborhood of zero every diagonal derivative
+\begin{equation}\label{eq:diagder}
+-r\cos u+q_{i-1}\Bigl(-s\sin u-\frac{\cos u}{r}\Bigr)
+\end{equation}
+lies between $-L$ and $-c$ for some $L>c>0$. By the min--max principle each ordered eigenvalue decreases there and is $L$-Lipschitz. Therefore on $[v-z,v+z]$ in this neighborhood the number of roots is at most the number of singular values of $T(v)$ that are at most $Lz$.
+
+\textbf{At the center.} At $v=0$ consider the columns $i$ with $\sqrt{q_i}>Lz$. Select the most numerous residue class of these indices modulo three. These columns have disjoint supports, each of norm greater than $Lz$. On the corresponding coordinate subspace $T(0)$ expands every nonzero vector by a factor greater than $Lz$. Hence for all sufficiently small $z>0$,
+\begin{equation}\label{eq:credit}
+N_w([-z,z])\le m-\frac13\bigl|\{i:bg_i<-\log z-\log L\}\bigr|.
+\end{equation}
+
+\textbf{Off center.} At $v\ne0$ close to zero every column has norm at least $c_0|v|$ for some $c_0>0$. Indeed $|p|\ge c_1'|v|$. If $\sqrt{q_{i-1}}\ge|v|$ use that off-diagonal entry. Otherwise $|dq_{i-1}|\le O(v^2)$, so the diagonal suffices. Columns $1,4,7,\dots$ have disjoint supports. Taking $z=c_2'|v|$ small enough gives $N_w([v-z,v+z])\le 2m/3$.
+
+\section{From local counts to a saving on short gaps}\label{sec:saving}
+
+First complete the off-center estimate on any closed region separated from zero. For each fixed $k\le24$ factors $B$, compactify the gaps by allowing $q_i\in[0,1]$. A zero coupling splits the determinant into the corresponding shorter determinants. Every block with positive couplings still has simple zeros, since in the lift argument a positive coupling $q$ corresponds to the fixed diagonal matrix $\diag(q^{-1/2},q^{1/2})$. A single $B$ has no zero here. Thus the multiplicity of a zero of the limiting determinant is at most $\lfloor k/2\rfloor$. The limiting determinant is the product of the block determinants, and each block is a positive multiple of the entry of a word with at least one factor $B$, which has finitely many zeros modulo $\pi$, so it does not vanish identically.
+
+It follows that in a sufficiently short arc about any point in this closed region there are at most $k/2$ roots, uniformly in the gaps and the center. Otherwise one could pass to limits of the couplings and centers and use Rolle's theorem repeatedly. The determinants and their derivatives converge by~\eqref{eq:rec}. This would give a zero of larger multiplicity of a determinant that is not identically zero. For words with at most $24$ factors $B$ this bound $m/2$ applies directly. For longer words split into pieces having between $12$ and $23$ copies of $B$, attaching each intervening gap to one side; exterior powers of $H$ multiply the entry by a nonzero constant and do not move its roots. By~\eqref{eq:cut} the count is at most $m/2+5m/12=11m/12$.
+
+\textbf{Annuli.} For integers $U\ge1$ put $D=2^{-U}$ and take $D/2<|u|\le D$. Use $U=0$, $D=1$ for $|u|>1/2$. Let $I_y(u)$ be the arc where $|\sin(u-z)|\le2^{-y}$ in the variable $z$. Put $\alpha=1/12$. We have proved, for a fixed sufficiently large $C_0$,
+\begin{equation}\label{eq:local}
+N_w(I_y(u))\le(1-\alpha)m\qquad(y\ge U+C_0).
+\end{equation}
+Indeed the radius is at most $(\pi/2)2^{-y}$. Also for $C_0\le y\le U$ the arc lies in $[-3\cdot2^{-y},3\cdot2^{-y}]$. By~\eqref{eq:credit} we get
+\begin{equation}\label{eq:save}
+\int_0^UN_w(I_y(u))\,dy\le mU-\frac S3+O(m),\qquad S=\sum_{i=1}^{m-1}(U-bg_i)_+.
+\end{equation}
+Each gap contributes to the saving for at least $(U-bg_i)_+-O(1)$ units of $y$. Use the bound $m$ at the coarsest levels. If $U<C_0$ then $S\le(m-1)C_0$ and~\eqref{eq:save} follows from the bound $m$ alone. The annulus $U=0$ needs no saving. All constants can be chosen uniformly for $r,s$ in compact sets with $r>0$, by taking convergent subsequences of these parameters in the same compactness argument.
+
+\textbf{Remaining scales.} The sum in~\eqref{eq:cost} is $\int_0^\infty N_w(I_y(u))\,dy$. Through level $U+T+2$, \eqref{eq:local} and~\eqref{eq:save} bound this by
+\begin{equation}\label{eq:initial}
+mU+(1-\alpha)mT-\frac S3+O(m)
+\end{equation}
+for any positive integer $T$; if $T+2<C_0$ the bound $m$ on the whole range costs at most $(\alpha C_0+2)m$ more. The next step controls the rest uniformly over all words.
+
+\section{Counting the exceptional cells within an annulus}\label{sec:cells}
+
+Fix $U,T$ as above, and $\tau=1/100$. We prove that for any $\eta>0$, outside a set of measure at most $C_\eta D2^{-(1-2\tau)T}$ in the annulus, every stripped word satisfies
+\begin{equation}\label{eq:fine}
+\int_{U+T+2}^\infty N_w(I_y(u))\,dy\le C_\eta m+\eta\sum_{i=1}^{m-1}|bg_i-U|.
+\end{equation}
+The constant $C_\eta$ depends on $\eta$, on $\lambda_0$ and on the compact set containing $C$.
+
+\textbf{The alphabet.} Treat $B$ as one letter and $H^g$ as one letter for each integer $g\ge0$, including zero. A stripped word has $2m-1$ letters in this description. Use weights $1/4$ for $B$ and $c_\varepsilon2^{-\varepsilon|bg-U|}$ for $H^g$, where $\varepsilon>0$ will be chosen small. The latter weights sum to at most $1/4$ uniformly in $U$, by the two geometric series on either side of $U/b$. For instance take $c_\varepsilon=(1-2^{-\varepsilon b})/8$.
+
+Set $t_j=8^{j-1}T$ for $j\ge1$. At level $j$ use the grid on the line of mesh $D2^{-t_j}$ and the half-open cells meeting the annulus, with their two adjacent cells added as a closed enlargement. Roots are taken periodically. The grids nest, starting with mesh $D$ at level zero. Each cell inherits its parent's alphabet. It can add new letters with total weight at most $\beta_j=2^{-j}/4$. At every stage the total alphabet weight is at most $3/4$, so all finite strings of available letters, with multiplicative weights, have total weight at most four.
+
+\textbf{Offers.} For each nonempty inherited string with expansion of at most $2^{\tau t_j}$ original letters, offer a new letter recording it if its product has a root in the enlarged cell. The weight offered is the string weight multiplied by $2^{\tau t_j}$. If the total exceeds $\beta_j$, reject the cell and add nothing. Otherwise admit every offer. Always retain the older letters, even on rejection. All sums are countable with nonnegative terms.
+
+A string is fixed across a parent's children. It has at most $2^{\tau t_j}$ roots per period, each counted in at most a constant number of enlarged cells. Indeed the parent has length at most one radian and each root lift meets at most four enlargements. Thus the total weight offered across one parent's children is $O(2^{2\tau t_j})$.
+
+\begin{remark}
+Two strings can expand to the same word. We count both and keep their descriptions separate. A parent fixes all those descriptions before its children are tested. If an inherited string could change its expansion from one child to the next, the bound by the number of roots of one word would fail.
+\end{remark}
+
+\section{Controlling all words in each surviving cell}\label{sec:words}
+
+At the first generation there are $O(1)$ parents. Later there are $O(2^{t_{j-1}})$. Divide the total offers by $\beta_j$ and multiply by the cell width. The measure of cells rejected at any stage is at most a constant times
+\begin{equation}\label{eq:rejected}
+D\Bigl(2^{-(1-2\tau)T}+\sum_{j\ge2}2^j2^{-(1-2\tau-1/8)t_j}\Bigr)=O\bigl(D2^{-(1-2\tau)T}\bigr).
+\end{equation}
+Fix an angle outside this union. Let $I_j^*$ denote its enlarged cell at level $j$, interpreted modulo $\pi$. We may take $T\ge2$ throughout, enlarging constants in the measure bound for $T=1$ if needed.
+
+\textbf{Disjoint intervals of letters.} For each $j$, read the word from the left and stop at the shortest prefix with a root in $I_j^*$. Repeat with the remaining suffix until no root remains. Each selected piece has at most six roots, by~\eqref{eq:cut} applied before the last letter. Concatenation costs at most five more per piece, so there are at least $N_w(I_j^*)/11$ pieces. Discard those longer than $2^{\tau t_j}$ original letters. At most $2m2^{-\tau t_j}$ pieces are lost at that level.
+
+\textbf{Nested replacements.} Start with a finite upper level. In descending order of levels retain a remaining interval unless it intersects some retained higher interval without being contained in it. Each conflict covers an endpoint of that higher interval. Since pieces at any one level are disjoint, the discarded weight charged to a higher interval of level $k$ is at most $2\sum_{j<k}t_j\le2t_k/7$, using $t_j$ as the charge per piece.
+
+Replace retained intervals in increasing order of levels. A lower interval touching a higher one lies inside it; equality is allowed. Every replacement therefore acts on a consecutive inherited string, which has the required expansion and root. Its offer has been admitted, multiplying the string weight by $2^{\tau t_j}$. If two levels mark the same piece, the second replacement records the single letter introduced at the first, and both multipliers are counted; repeated occurrences of the same piece elsewhere receive their own multipliers. Since the resulting weight is at most one,
+\begin{equation}\label{eq:retained}
+\tau\sum_{\text{retained}}t_j\le O_\varepsilon(m)+\varepsilon\sum_i|bg_i-U|.
+\end{equation}
+Write $L$ for the sum on the left before multiplication by $\tau$. The two discard estimates give
+\begin{equation}\label{eq:discard}
+\sum_jt_jN_w(I_j^*)\le11\Bigl[\frac97L+2m\sum_jt_j2^{-\tau t_j}\Bigr].
+\end{equation}
+The series is uniformly bounded since the $t_j$ are distinct positive integers. Remove the upper cutoff. For $y\ge U+t_j+2$, $I_y(u)$ is contained in $I_j^*$ because its radius is less than one cell width. Integrating up to $U+t_{j+1}+2$ costs at most $7t_jN_w(I_j^*)$. Summing and taking $99\varepsilon/\tau\le\eta$ proves~\eqref{eq:fine}.
+
+\section{Absorbing the cost of the gaps}\label{sec:gaps}
+
+Combining~\eqref{eq:cost}, \eqref{eq:initial} and~\eqref{eq:fine}, we have outside the exceptional cells, for all stripped words,
+\begin{equation}\label{eq:before}
+J_w\le mU+(1-\alpha)mT+O_\eta(m)-\frac S3+\eta\sum_i|bg_i-U|.
+\end{equation}
+In particular no $A_w$ is zero here. We will pay for the last term without changing the coefficient of $U$.
+
+Split $w=vH^gz$ at an interior gap whenever
+\begin{equation}\label{eq:split}
+|A_w|\ge\lambda^g|A_vA_z|/2.
+\end{equation}
+This costs at most one bit, $J_w\le J_v+J_z+1$. Assume for now that no gap permits a split. Write $P=\diag(1,D)$ and define
+\begin{equation}\label{eq:rescale}
+\tilde B=D^{-1}PBP=\begin{pmatrix}p/D&B_{12}\\ B_{21}&Dd\end{pmatrix},\quad X_i=2^{bg_i-U},\quad G_i=\diag(X_i,1/X_i).
+\end{equation}
+We have $\|\tilde B\|\le L_0$ uniformly since $|p|=O(D)$. Replacing $B,H^{g_i}$ by $\tilde B,G_i$ gives an entry $\tilde A_w$ with $A_w=D\tilde A_w$. Indeed $PG_iP=DH^{g_i}$ and the exterior factors $P$ fix $e_1$. In~\eqref{eq:split}, replacing $\lambda^g$ by $X_i$ and all entries by rescaled entries gives the equivalent test.
+
+\textbf{Two directions at each gap.} For the rescaled product let $u$ be the row starting from $e_1^T$ on the left and ending just before a gap, and $v$ the column starting from $e_1$ on the right and ending just after the same gap. Put $X=X_i$ and $G=G_i$. Failure of the split implies
+\begin{equation}\label{eq:fail}
+|Xu_1v_1+u_2v_2/X|<X|u_1v_1|/2.
+\end{equation}
+Thus $R=|u_2/u_1|$ and $Q=|v_2/v_1|$ satisfy $RQ\ge X^2/2$. If $X\ge1$,
+\begin{equation}\label{eq:expand}
+\Bigl(\frac{\|uG\|}{\|u\|}\,\frac{\|Gv\|}{\|v\|}\Bigr)^2=\frac{X^4+R^2+Q^2+X^{-4}R^2Q^2}{(1+R^2)(1+Q^2)}\le4,
+\end{equation}
+since $(4-X^{-4})R^2Q^2\ge X^4-1/4$. If $X<1$, the product of the two norm ratios is at most $X^{-2}$ directly.
+
+\begin{remark}
+A gap with $\lambda^g=1/D$ becomes the identity. If $\lambda^g<1/D$, its worst possible contribution to the product of the two norm ratios is $2^{2(U-bg)}$. These are exactly the gaps that contribute to the saving $S/3$ in~\eqref{eq:save}.
+\end{remark}
+
+\section{The tail estimate}\label{sec:tail}
+
+Multiply the row and column bounds along the word. Each rescaled $B$ costs at most $L_0$ in each direction. By~\eqref{eq:expand} the gap contributions multiply to at most $2^{m-1}2^{2S}$. Writing $\tilde W$ for the rescaled product, we therefore have
+\begin{equation}\label{eq:rowcol}
+|\tilde A_w|^2\le\|e_1^T\tilde W\|\,\|\tilde We_1\|\le L_0^{2m}2^{m-1}2^{2S}.
+\end{equation}
+Restoring the factor $D$ gives
+\begin{equation}\label{eq:upper}
+\log|A_w|\le-U+O(m)+S.
+\end{equation}
+This holds also when $m=1$. Because there are $m-1$ gaps and $bh=J_w+\log|A_w|$,
+\begin{equation}\label{eq:gapsum}
+\sum_i|bg_i-U|=bh-(m-1)U+2S\le J_w-mU+O(m)+3S.
+\end{equation}
+This is where the factor $D$ in the entry identity is needed. Substitute into~\eqref{eq:before} and take $\eta=1/100$. The coefficient $-1/3+3\eta$ of $S$ is negative. Hence for an unsplit word
+\begin{equation}\label{eq:unsplit}
+J_w\le m(U+\beta T+C_1),\qquad\beta=\frac{1-\alpha}{1-\eta}=\frac{25}{27}.
+\end{equation}
+Recursively applying~\eqref{eq:split} uses at most $m-1$ splits. The resulting inequality applies to every word after increasing $C_1$ by one, including those with exterior powers of $H$.
+
+\textbf{Summation.} With a fixed $C_2$, we have proved on the $U$-th annulus
+\begin{equation}\label{eq:annulus}
+\mu\bigl(\{u\text{ in the annulus}:K>U+C_2+\beta T\}\bigr)\le C_2\,2^{-U}2^{-(1-2\tau)T}.
+\end{equation}
+Take $T=\lfloor(k-U-C_2)/\beta\rfloor$ when this is at least two, using the whole annulus otherwise. With $\gamma=(1-2\tau)/\beta=1323/1250>1$ the measure of $\{K>k\}$ is bounded by a constant times
+\begin{equation}\label{eq:sum}
+\sum_{U\ge0}2^{-U}\min\bigl(1,2^{-\gamma(k-U)}\bigr)=O(2^{-k})\qquad(k\ge0).
+\end{equation}
+Indeed the terms with $U\le k$ form an increasing geometric progression, and the others sum to at most $2\cdot2^{-k}$. This proves the upper bound in~\eqref{eq:tail}.
+
+\textbf{Uniformity.} As $C$ stays in a compact set, $r$ is bounded above and away from zero and $s$ is bounded. No upper bound on $\lambda$ was used. Couplings belong to the same interval $[0,1]$. The gap weight $c_\varepsilon$ has a positive lower bound for $\lambda\ge\lambda_0>1$, and~\eqref{eq:expand} holds uniformly for every $X\ge1$. This completes the proof of Theorem~\ref{thm:tail}. \qed
+
+\begin{remark}
+The same calculation shows that on any closed set of angles away from $B_{11}=0$ the upper tail is $O(t^{-1323/1250})$. The exponent $\gamma$ is used only in the summation over annuli; it is convenient, with no claim of optimality.
+\end{remark}
+
+\section{The resonant set}\label{sec:resonant}
+
+\begin{proof}[Proof of Corollary~\ref{cor:resonant}]
+A word witnessing $E_\varepsilon$ must have $m\ge1$. Since the operator norm and the entry sum dominate the spectral radius, it gives
+\begin{equation}\label{eq:witness}
+M>\lambda^{(1-\delta)h/m}\ge\lambda^{(1-\delta)/\varepsilon}.
+\end{equation}
+With Theorem~\ref{thm:tail} this proves the upper bound. For the other direction take $h=\lceil1/\varepsilon\rceil$, $m=1$ and $W=H^hB$. Its trace is $\lambda^hp+\lambda^{-h}d$. When $|p|\le\lambda^{-(1-\delta)h}/2$ we have $|\tr W|<\lambda^{\delta h}$ for large $h$, so $\rho(W)<\lambda^{\delta h}$. The same strict inequality in either norm holds for sufficiently high powers of $W$, with the target raised to that power, and the density $m/h$ is unchanged. This set of angles has measure comparable to $\lambda^{-(1-\delta)/\varepsilon}$.
+\end{proof}
+
+\textbf{Elliptic words.} With $\delta=0$, ask instead for $|\tr W|<2$. The same single-factor construction works, since the trace has modulus less than one there for large $h$. Conversely an elliptic product has $\rho(W)=1$, so $M\ge\lambda^{1/\varepsilon}$. Applying Theorem~\ref{thm:tail} at $\lambda^{1/\varepsilon}/2$ gives the matching upper bound.
+
+\section{Application to a question of Morris}\label{sec:morris}
+
+Consider a pair $A=(A_1,A_2)$ of invertible real $2\times2$ matrices of norms below $1/4$. For a word $w$ write $A_w$ for its matrix product in this part of the paper. Its Bernoulli weight $p_w$ is the product of the probabilities $p,1-p$ of its letters. For $0<p<1$ and $q>1$, Falconer's formula as stated by Morris~\cite[p.~229]{Mor17} uses the critical exponent
+\begin{equation}\label{eq:rq}
+r_q(A,p)=\sup\Bigl\{s>0:\sum_{w\ne\emptyset}p_w^q\|A_w\|^{s(1-q)}<\infty\Bigr\}.
+\end{equation}
+Here the critical exponent is at most $1/2$. For $0<s\le1$ the singular value function is $\|A_w\|^s$. The full function decreases in $s$, and the sum already diverges at $1/2$ since $p^q+(1-p)^q\ge2^{1-q}$ and $\|A_w\|\le4^{-|w|}$. Thus~\eqref{eq:rq} gives exactly the usual value.
+
+\begin{theorem}\label{thm:morris}
+Fix $q_0>1$ and $0<\xi<1$. There is a set of positive eight-dimensional Lebesgue measure of pairs $A$ as above such that for each pair some sequence $A^{(k)}=(A_1,A_2^{(k)})\to A$ satisfies
+\begin{equation}\label{eq:drop}
+r_q(A^{(k)},p)\le\xi\,r_q(A,p)
+\end{equation}
+simultaneously for $1/2\le p<1$ and $q\ge q_0$. Consequently for each $p\in(0,1)$ and $q>1$ the set of discontinuities of $A\mapsto r_q(A,p)$ has positive measure, by interchanging the matrices if needed.
+\end{theorem}
+
+This is the assertion conjectured in the remark following~\cite[Theorem~1.3]{Mor17}. The argument below follows his comparison at the original pair and at nearby pairs. In his conditional result $q$ must exceed a threshold. Uniformity as $\lambda\to\infty$ in Theorem~\ref{thm:tail} lets us prescribe $q_0$ arbitrarily close to one, with the family depending on $q_0$; the family moves closer to singular matrices as $q_0$ decreases to one.
+
+There is also an assertion for the measures themselves (Theorem~\ref{thm:actual}). With typical translations the perturbed upper dimension is at most $\xi$ times the original lower dimension at the same pairs and perturbations; with fixed translations the same holds for the pairs and perturbations after a fixed conjugation depending on the translations.
+
+\section{Matrices with an arbitrarily large separation of rates}\label{sec:rates}
+
+Choose a small box of eigenbases $S$ near the identity with condition number below $11/10$. Use one coordinate per eigenline, for instance columns $(1,x)^T$ and $(y,1)^T$ with small $x,y$. For $\sigma,\tau\in(1/12,1/10)$ put
+\begin{equation}\label{eq:pair}
+A_1=S\Bigl(\frac\sigma\lambda H\Bigr)S^{-1},\quad A_2=S(\tau Q)S^{-1},\quad Q=R_\theta C.
+\end{equation}
+Take $C$ upper triangular of determinant one, with positive diagonal in a small two-parameter box about the identity. Restrict $\theta$ to a fixed short interval about $\pi/2$ where all these $Q$ are elliptic. The boxes can be chosen so that both norms are below $1/5$ for all $\lambda\ge2$.
+
+For each $\lambda\ge2$ and each such $C$, Theorem~\ref{thm:tail} gives a common $L\ge1$ with $M(\theta)\le L$ on at least half the interval. Indeed the constant in the upper bound is independent of any upper limit on $\lambda$. Define
+\begin{equation}\label{eq:consts}
+c=\frac1{12L},\quad\kappa=\log\frac1c,\quad d=\log\frac\lambda\sigma.
+\end{equation}
+For every good angle, with $h,m$ the respective multiplicities, the spectral inequality~\eqref{eq:entry} gives, for $m>0$,
+\begin{equation}\label{eq:floor}
+\|A_w\|\ge\rho(A_w)\ge\Bigl(\frac\sigma\lambda\Bigr)^h\tau^m\lambda^hL^{-m}\ge c^{h+m}.
+\end{equation}
+
+For $m=0$ the same bound holds since $\rho(A_1^h)=\sigma^h\ge c^h$. Choose $\Lambda$ so large that throughout $\Lambda<\lambda<2\Lambda$,
+\begin{equation}\label{eq:ratio}
+\frac{2\kappa q_0}{(q_0-1)d}<\xi.
+\end{equation}
+This leaves a set of positive measure. Indeed the good-angle condition is Borel, being a countable intersection of closed tests in the parameter box, and Fubini gives positive parameter volume. The eight coordinates used here give a smooth local chart. The ordered eigenvalues $\sigma,\sigma/\lambda^2$ and two normalized eigenlines recover the first four. Taking the positive square root of the determinant of the second matrix recovers $\tau$, then the QR decomposition in the chosen basis recovers $\theta$ and $C$.
+
+\begin{remark}
+Every product has the uniform lower bound~\eqref{eq:floor}. The determinant scale $\sqrt{\det A_1}=\sigma/\lambda=2^{-d}$ can be made arbitrarily small independently of $c$. The second matrix is elliptic after normalization, allowing nearby pairs to attain that small scale.
+\end{remark}
+
+\section{Perturbing the second matrix}\label{sec:perturb}
+
+Write $Q=TR_\varphi T^{-1}$ with a real invertible $T$. Pick $\alpha$ so that $R_\alpha$ takes the line of $T^{-1}e_1$ to that of $T^{-1}e_2$. Choose $\varphi_k\to\varphi$ with $k\varphi_k=\alpha$ modulo $\pi$, by rounding with a fixed tie-breaking rule. These choices can be made smooth in $Q$: on the parameter box $Q=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ has $|a+d|<2$ and $c>0$, and one may take $\varphi=\arccos((a+d)/2)\in(0,\pi)$, $T=\begin{pmatrix}1&(a-d)/(2\sin\varphi)\\0&c/\sin\varphi\end{pmatrix}$, which satisfies $QT=TR_\varphi$ by the Cayley--Hamilton identity $Q^2-2\cos\varphi\,Q+I=0$, and $\alpha\in(0,\pi)$ the argument of $T^{-1}e_2$, whose second coordinate $(\sin\varphi)/c$ is positive. Hence $A\mapsto A^{(k)}$ is Borel. Then
+\begin{equation}\label{eq:Qk}
+Q_k=TR_{\varphi_k}T^{-1},\quad(Q_k^k)_{11}=0,\quad A_2^{(k)}=S(\tau Q_k)S^{-1}.
+\end{equation}
+Keep the indexing, and use only the $k$ beyond the first index $k_0(A)$ after which $\|A_2^{(k)}\|<1/5$; this index is a Borel function of $A$. For every such $k$ we have
+\begin{equation}\label{eq:small}
+\bigl\|A_1^n(A_2^{(k)})^kA_1^n\bigr\|\le C_k2^{-2nd}\qquad(n\ge1).
+\end{equation}
+Indeed $H^nQ_k^kH^n$ has unchanged off-diagonal entries, vanishing top left entry and bounded bottom right entry. The factor $C_k$ may depend on $k$, which is fixed while $n$ grows.
+
+\textbf{Two estimates for the series.} Write $h_q=-\log(p^q+(1-p)^q)/(q-1)$. For $p\ge1/2$, $\log(1/p)\le h_q\le1$ since $2^{1-q}\le p^q+(1-p)^q\le p^{q-1}$. From~\eqref{eq:floor} the level-$n$ sum at $A$ is at most $2^{(q-1)n(s\kappa-h_q)}$. Consequently
+\begin{equation}\label{eq:rlo}
+r_q(A,p)\ge\frac{h_q}\kappa\ge\frac{\log(1/p)}\kappa.
+\end{equation}
+At the perturbed pair, the single word of~\eqref{eq:small} contributes at least
+\begin{equation}\label{eq:single}
+C_k^{s(1-q)}(1-p)^{kq}2^{2n(s(q-1)d+q\log p)}.
+\end{equation}
+The exponent of $2$ is positive for $s>q\log(1/p)/((q-1)d)$. The threshold is below one by~\eqref{eq:ratio}, so divergence gives
+\begin{equation}\label{eq:rhi}
+r_q(A^{(k)},p)\le\frac{q\log(1/p)}{(q-1)d}.
+\end{equation}
+By~\eqref{eq:ratio} this is less than $\xi/2$ times the last lower bound in~\eqref{eq:rlo}, simultaneously in the stated range. Since $r_q(A,p)\ge\log(1/p)/\kappa>0$, this is a strict drop. Moreover $A_2^{(k)}\ne A_2$, because $(Q_k^k)_{11}=0$ while $M(\theta)\le L$ excludes $(Q^k)_{11}=0$. This proves Theorem~\ref{thm:morris}. \qed
+
+\textbf{Lower spectral radius.} The infimum of $\|A_w\|^{1/|w|}$ over nonempty words is at least $c$ at the original pair, by~\eqref{eq:floor}. For each fixed perturbation index $k$, taking $(2n+k)$-th roots in~\eqref{eq:small} and letting $n$ grow bounds the infimum above by $2^{-d}<c$. This gives the positive-measure discontinuity of the lower spectral radius in the form of~\cite[Conjecture~7.3]{BM15}, also contained in Theorem~\ref{thm:resist}.
+
+\section{Generalised dimensions of the self-affine measures}\label{sec:dims}
+
+For translations $v=(v_1,v_2)$, let $\nu=\nu_{A,p,v}$ be the distribution of the infinite composition of the maps $x\mapsto A_ix+v_i$ with independent choices of weights $p,1-p$, starting at the origin with the first choice outermost. Write $M_q(\nu,l)=\sum_E\nu(E)^q$ over the half-open squares $E$ of mesh $l$ in the plane. Denote the lower and upper limits of
+\begin{equation}\label{eq:dimdef}
+\frac{\log M_q(\nu,l)}{(q-1)\log l}\quad\text{as}\quad l\to0^+
+\end{equation}
+by $\dimL_q(\nu)$ and $\dimU_q(\nu)$.
+
+\begin{theorem}\label{thm:actual}
+In the ranges $q\ge q_0$, $1/2\le p<1$ and $0<\xi<1$ of Theorem~\ref{thm:morris}, the pairs and perturbations satisfy
+\begin{equation}\label{eq:actual}
+\dimU_q(\nu_{A^{(k)},p,v})\le\xi\,\dimL_q(\nu_{A,p,v}),\qquad\dimL_q(\nu_{A,p,v})>0
+\end{equation}
+simultaneously for all these $p,q$ and all sufficiently large $k$, for almost every $v$ at each original pair. For each fixed $v\ne(0,0)$ the same conclusion holds on a positive-measure set of pairs, possibly depending on $v$. In both cases, at the original pair and the indicated perturbations, the dimensions exist for $1<q\le2$ and equal~\eqref{eq:rq}.
+\end{theorem}
+
+For $q>2$ the conclusion in~\eqref{eq:actual} applies to both lower and upper dimensions whether or not they coincide. For $p<1/2$ interchange the labels of the maps, including the translations. If both translations vanish, the measure is a point mass.
+
+\textbf{The comparison.} For almost every translation pair, $\dimL_2(\nu)=r_2(A,p)$ simultaneously for all $p$, as shown in Sections~\ref{sec:typical}--\ref{sec:continuity}. For $1<q\le2$, monotonicity gives $\dimL_q\ge\dimL_2$. For $q\ge2$ the inclusion between finite sequence norms gives $M_q^{1/q}\le M_2^{1/2}$ and hence
+\begin{equation}\label{eq:qcompare}
+\dimL_q\ge\frac q{2(q-1)}\dimL_2\ge\frac{\dimL_2}2.
+\end{equation}
+Consequently the original lower dimension is at least $\log(1/p)/(2\kappa)$. At every perturbed pair $\dimU_q\le r_q(A^{(k)},p)$ for all translations, by the next section. Combining~\eqref{eq:rhi} with~\eqref{eq:ratio} gives~\eqref{eq:actual} for almost every $v$; Section~\ref{sec:fixed} treats fixed translations.
+
+\section{Dimensions for typical translations}\label{sec:typical}
+
+We need the following special case of Falconer's theorem~\cite{Fal99}, with explicit quantifiers. Throughout Sections~\ref{sec:typical} and~\ref{sec:lower} assume $\|A_i\|<1/4$, with each $A_i$ invertible. Write $a>0$ for the minimum of the two least singular values.
+
+\textbf{Upper bound for every $v$ and every $q>1$.} Let $0<l<1$ and choose $r_q<s<1$. The sum over words of some length $N$ of $f_s(w)=p_w^q\|A_w\|^{-s(q-1)}$ exceeds one. Indeed choose $s'$ strictly between $r_q$ and $s$. The series at $s'$ diverges, while each length-$n$ term at $s$ is at least $4^{n(s-s')(q-1)}$ times its value at $s'$.
+
+Extend each word by blocks of length $N$ until $\|A_w\|\le l$, stopping along each path separately. This gives a finite partition into cylinders. Since $f_s(wz)\ge f_s(w)f_s(z)$, the sum of $f_s$ over this partition is at least one. Each terminal norm exceeds $a^Nl$, using the norm just before its last block. Hence
+\begin{equation}\label{eq:terminal}
+\sum_{\text{terminal}}p_w^q\ge(a^Nl)^{s(q-1)}.
+\end{equation}
+The image of each such cylinder meets boundedly many mesh squares, since its diameter is at most $l$ times the attractor diameter. Convexity within each cylinder and superadditivity of $x^q$ when adding their masses give $M_q(\nu,l)\ge c\sum_{\text{terminal}}p_w^q$. Letting $s$ decrease to $r_q$ gives $\dimU_q\le r_q$.
+
+\textbf{Translation estimate.} Move the fixed point of the second map to zero. Its translation is now zero and the first map has translation
+\begin{equation}\label{eq:shift}
+z=v_1-(I-A_1)(I-A_2)^{-1}v_2.
+\end{equation}
+A translation preserves both dimensions because grid squares before and after the shift have bounded mutual overlap. It suffices to work with $z$ in a bounded disk and then exhaust the plane. For codes whose first symbols differ, their points differ by $Lz$, where $L=\pm I+E$ and $\|E\|\le2\sum_{n\ge1}4^{-n}=2/3$. Thus $L$ has least singular value at least $1/3$.
+
+\section{The lower bound and simultaneous parameters}\label{sec:lower}
+
+Let $\pi_z$ denote the coding map and $P$ the Bernoulli law. For codes $i,j$ with longest common prefix $w$ their difference is $A_wLz$. For $0<s<1$ integration over the disk gives
+\begin{equation}\label{eq:transverse}
+\int\|\pi_z(i)-\pi_z(j)\|^{-s}\,dz\le C_s\|A_w\|^{-s}.
+\end{equation}
+Indeed project $Lz$ onto a right singular direction of $A_w$ of maximal expansion. The resulting linear functional has norm at least $1/3$, and the inverse $s$-power of a coordinate is locally integrable in the plane.
+
+For fixed $1<q\le2$ and $0<s<r_q$, consider
+\begin{equation}\label{eq:energy}
+\iint\Bigl(\int\|\pi_z(i)-\pi_z(j)\|^{-s}\,dP(j)\Bigr)^{q-1}dP(i)\,dz.
+\end{equation}
+At fixed $i$ split the inner integral according to the length of the common prefix $w$. The diagonal has zero Bernoulli mass. Use subadditivity of the power $q-1$ over this sum, then Jensen's inequality on the disk and~\eqref{eq:transverse} on each part. At that length the contribution after integrating in $z$ is at most $C(p_w\|A_w\|^{-s})^{q-1}$. Integration in $i$ contributes the extra factor $p_w$. The resulting series converges by~\eqref{eq:rq}, including an extra term for the empty prefix.
+
+For almost every $z$ the inner two integrals are therefore finite. Restricting $j$ to the grid square of $\pi_z(i)$ bounds $M_q(\nu,l)$ above by a constant times $l^{s(q-1)}$. Taking countably many $s$ gives $\dimL_q\ge r_q$.
+
+\textbf{One exceptional null set.} Start with rational $p\in(0,1)$ and rational $q$ with $1<q\le2$. Take the countable intersection of the full-measure sets just obtained. Both dimensions and $r_q$ vary continuously in $p,q$ here, as shown in Section~\ref{sec:continuity}. Hence equality holds for all these parameters on one full-measure set of $z$. By~\eqref{eq:shift} it holds for almost every translation pair as well. This applies simultaneously to the original and countably many perturbed matrix pairs.
+
+\section{Continuity in the weights and the moment order}\label{sec:continuity}
+
+Keep the matrices and translations fixed. For a probability vector $x$ let $H_q(x)=-\log\bigl(\sum_ix_i^q\bigr)/(q-1)$. If $q'>q>1$ then
+\begin{equation}\label{eq:renyi}
+\frac{q'(q-1)}{q(q'-1)}H_q(x)\le H_{q'}(x)\le H_q(x).
+\end{equation}
+The first inequality is monotonicity of sequence norms. The second follows from convexity of $t\mapsto\log\sum_ix_i^t$ and its value zero at one. Apply to the grid masses and divide by $\log(1/l)$. The inequalities survive both limits and give continuity in $q$, since the dimensions are bounded by two.
+
+For nearby probabilities $p,p'$ let $R$ be the maximum of the two single-letter probability ratios and their reciprocals. Make the comparison at the level of cylinders of length $n=\lceil\log(1/l)/2\rceil$. Their geometric images are independent of the probabilities and each has diameter at most $l$ times the attractor diameter. For any square $E$ of mesh $l$, all cylinders whose images meet $E$ lie in a fixed number of neighboring cells $E'$, including $E$. Consequently
+\begin{equation}\label{eq:pcompare}
+\nu_p(E)\le R^n\sum_{E'\text{ near }E}\nu_{p'}(E').
+\end{equation}
+Raising to the power $q$, summing and interchanging $p,p'$ gives a two-sided comparison of the grid sums by factors $CR^{nq}$, with $C$ bounded for $q$ in compact intervals. In either dimension the difference is at most $q\log R/(2(q-1))$. Together these estimates give joint continuity.
+
+\textbf{Series threshold.} The critical value $r_q$ is continuous in $p,q$ as well. To see this, use the normalized logarithm
+\begin{equation}\label{eq:G}
+G(s,p,q)=\lim_{n\to\infty}\frac1n\log\sum_{|w|=n}p_w^q\|A_w\|^{-s(q-1)},\qquad0\le s\le1.
+\end{equation}
+The limit exists by supermultiplicativity of the sums and is finite, since $\|A_w\|\ge a^n$ bounds the $n$-th sum by $a^{-ns(q-1)}$. On compact parameter boxes in the stated range the finite functions are uniformly Lipschitz. Indeed each exponent divided by $n$ has this property since $a^n\le\|A_w\|\le4^{-n}$, and a comparison term by term gives the same bound for the normalized logarithm of the sum. It increases in $s$ at rate at least $2(q-1)$. The values at zero and one have opposite strict signs. Thus the unique zero is continuous and is the convergence threshold in~\eqref{eq:rq}.
+
+\section{Holding the translations fixed}\label{sec:fixed}
+
+Fix $v_1,v_2$ with at least one nonzero. We explain why the result for almost every translation pair gives the claimed positive-measure result at these particular translations. The argument uses simultaneous changes of basis.
+
+Write $B(A)=(I-A_1)(I-A_2)^{-1}$. Let $J$ range over the open neighborhood $\mathcal J=\{J:\|J\|\,\|J^{-1}\|<5/4\}$ of $I$; it does not depend on the pair, and conjugation by $J$ keeps every norm below $1/5\cdot5/4=1/4$ for the pairs of Section~\ref{sec:rates} and for all perturbations with norm below $1/5$, which include all sufficiently late ones. Conjugate both maps' linear parts by $J^{-1}$ on the left and $J$ on the right, keeping the translations fixed. In the original coordinates the translations are $Jv_1,Jv_2$. Thus the effective vector in~\eqref{eq:shift} becomes
+\begin{equation}\label{eq:basis}
+z=Jv_1-B(A)Jv_2.
+\end{equation}
+The dimensions are invariant under an invertible linear change of coordinates by bounded overlap, and~\eqref{eq:rq} is invariant by the fixed comparison of norms of conjugate products.
+
+If $v_1,v_2$ are independent, the linear map $J\mapsto z$ in~\eqref{eq:basis} is onto $\R^2$. If only one is nonzero, surjectivity follows from invertibility of $B(A)$. Otherwise write $v_1=tv_2$. Surjectivity holds provided
+\begin{equation}\label{eq:det}
+\det\bigl(t(I-A_2)-(I-A_1)\bigr)\ne0.
+\end{equation}
+This excludes a null set of original pairs, since the determinant is a nonzero polynomial in the entries. It is nonzero as a polynomial even at $t=1$, as is seen by varying $A_1$ through scalar matrices. For each remaining pair the condition holds also for every sufficiently large perturbation index, by continuity.
+
+Therefore for each such pair, almost every $J\in\mathcal J$ gives the simultaneous equality of dimensions from Section~\ref{sec:lower} for the pair and all sufficiently late perturbations, since the inverse image of a planar null set under an onto linear map is null. Finally use Fubini on the product of the parameter box with $\mathcal J$ to fix one such $J$ working on a positive-measure set of original pairs. The perturbations of Section~\ref{sec:perturb} are chosen measurably, $A\mapsto r_q(A,p)$ is Borel as a supremum over rational $s$ of conditions on partial sums continuous in $A$, the index beyond which both $\|A_2^{(k)}\|<1/5$ and~\eqref{eq:det} hold is Borel in $A$ and does not depend on $J$, and the dimension tests use countably many parameters and dyadic meshes, which suffice by bounded overlap for comparable scales. These tests are Borel in $(A,J)$: for fixed $v$ the coding map of Section~\ref{sec:typical} is jointly continuous in the pair $A'$ with $\|A_i'\|<1/4$ and the code in $\{1,2\}^{\mathbb N}$, so the measure of each half-open dyadic square is a Borel function of $A'$ by Fubini, and hence so are the dyadic moment sums and both dimensions. Conjugating by the fixed $J$ preserves positive measure, the bounds~\eqref{eq:floor} and~\eqref{eq:small} up to constants, and the critical exponents. This proves Theorem~\ref{thm:actual}. \qed
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item What is the sharp constant in Theorem~\ref{thm:tail}? The lower bound $c_1/t$ comes from words with one factor $B$; the upper bound loses constants at every step of Sections~\ref{sec:cells}--\ref{sec:tail}, and the proof gives no explicit $c_2$.
+\item Does $t\,\mu\{M>t\}$ converge as $t\to\infty$? The argument controls the measure of $\{M>t\}$ annulus by annulus around the zero of $B_{11}$, and the comparison between annuli is only up to constants.
+\item Does Theorem~\ref{thm:tail} hold for $\SL(d,\R)$, $d\ge3$, with a hyperbolic diagonal first matrix? The root counts of Sections~\ref{sec:zeros} and~\ref{sec:two} use the projective line, the monotone lift and the tridiagonal determinant, all special to dimension two.
+\item The tail on angles away from $B_{11}=0$ is $O(t^{-1323/1250})$ by the same proof. What is the true exponent there? The exponent comes from the choice $\tau=1/100$, $\alpha=1/12$ and $\eta=1/100$, and the proof needs only that it exceeds one.
+\item Is Falconer's formula discontinuous at Lebesgue-almost every pair of contractions with a hyperbolic and an elliptic linear part after normalization and with $|\det A_2|>|\det A_1|$, as Theorem~\ref{thm:resist} gives for the lower spectral radius on the open set $\mathcal U$ of~\cite{BM15}? (When $|\det A_2|<|\det A_1|$ the lower spectral radius equals $\sqrt{|\det A_2|}$ and is continuous.) Theorem~\ref{thm:morris} needs a large separation $\lambda$ of the rates of the first matrix and gives only positive measure.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The author thanks Joshua Paik for proposing this problem and for discussions.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data availability}
+
+The paper and its source are available at \url{https://github.com/yspennstate/bochi-fayad-resistance-falconer-formula}. No data or code are used in the proofs.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:tail}, \ref{thm:morris} and~\ref{thm:actual}, Corollary~\ref{cor:resonant} and their proofs were produced by an agent running OpenAI's Codex. Independent reads by agents running Google's Gemini with the model gemini-4-neon, of the draft and of this text, and a read by an agent running Anthropic's Claude with the model Claude Opus 5.5 checked the proofs; the gaps they reported were minor and are repaired here; the Claude agent wrote the text and the proof of Theorem~\ref{thm:resist} from the argument in Section~\ref{sec:opt}. No proof assistant was used. The problems are due to Bochi and Fayad~\cite{BF06}, Bochi and Morris~\cite{BM15} and Morris~\cite{Mor17}, and the treatment of the dimensions follows Falconer~\cite{Fal99} and Morris~\cite{Mor17}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{ASU11} J.~Allen, B.~Seeger and D.~Unger, \emph{On the size of the resonant set for the products of $2\times2$ matrices}, Involve \textbf{4} (2011), no.~2, 157--166; arXiv:1106.2903.
+
+\bibitem{AR09} A.~Avila and T.~Roblin, \emph{Uniform exponential growth for some $\SL(2,\R)$ matrix products}, J. Mod. Dyn. \textbf{3} (2009), no.~4, 549--554.
+
+\bibitem{BF06} J.~Bochi and B.~Fayad, \emph{Dichotomies between uniform hyperbolicity and zero Lyapunov exponents for $\SL(2,\R)$ cocycles}, Bull. Braz. Math. Soc. (N.S.) \textbf{37} (2006), no.~3, 307--349; arXiv:math/0510232.
+
+\bibitem{BM15} J.~Bochi and I.~D.~Morris, \emph{Continuity properties of the lower spectral radius}, Proc. Lond. Math. Soc. (3) \textbf{110} (2015), no.~2, 477--509; arXiv:1309.0319.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{Fal99} K.~J.~Falconer, \emph{Generalized dimensions of measures on self-affine sets}, Nonlinearity \textbf{12} (1999), no.~4, 877--891, doi:10.1088/0951-7715/12/4/308.
+
+\bibitem{FK08} B.~Fayad and R.~Krikorian, \emph{Exponential growth of product of matrices in $\SL(2,\R)$}, Nonlinearity \textbf{21} (2008), no.~2, 319--323.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}; Zenodo, doi:10.5281/zenodo.24150837.
+
+\bibitem{Mor17} I.~D.~Morris, \emph{On Falconer's formula for the generalised R\'enyi dimension of a self-affine measure}, Ann. Acad. Sci. Fenn. Math. \textbf{42} (2017), 227--238; arXiv:1509.08781.
+
+\end{thebibliography}
+
+\end{document}
